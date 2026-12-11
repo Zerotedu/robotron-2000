@@ -2,7 +2,7 @@
 
 Montador de robô no navegador: você adiciona peças e vê força, poder, energia e velocidade mudarem na hora.
 
-**[Ver online](https://robotron-2000-zerotedu.vercel.app)**
+**[Ver online](https://zerotedu.github.io/robotron-2000/)**
 
 ## O que eu pratiquei
 
