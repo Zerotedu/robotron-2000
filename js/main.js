@@ -36,8 +36,12 @@ const pecas = {
 
 controle.forEach( (elemento) => {
     elemento.addEventListener("click", (evento) => {
-        manipulaDados(evento.target.dataset.controle, evento.target.parentNode);
-        atualizaEstatistica(evento.target.dataset.peca);
+        const operacao = evento.target.dataset.controle;
+        const alterou = manipulaDados(operacao, evento.target.parentNode);
+
+        if(alterou) {
+            atualizaEstatistica(evento.target.dataset.peca, operacao);
+        }
     });
 });
 
@@ -45,14 +49,21 @@ function manipulaDados(operacao, controle) {
     const peca = controle.querySelector("[data-contador]");
 
     if(operacao === "-") {
+        if(parseInt(peca.value) <= 0) {
+            return false;
+        }
         peca.value = parseInt(peca.value) - 1;
     } else {
         peca.value = parseInt(peca.value) + 1;
     }
+
+    return true;
  }
 
- function atualizaEstatistica(peca) {
+ function atualizaEstatistica(peca, operacao) {
+    const sinal = operacao === "-" ? -1 : 1;
+
     estatistica.forEach( (elemento ) => {
-        elemento.textContent = parseInt(elemento.textContent) + pecas[peca][elemento.dataset.estatistica]
+        elemento.textContent = parseInt(elemento.textContent) + sinal * pecas[peca][elemento.dataset.estatistica]
     })
 }
